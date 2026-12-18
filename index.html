@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My To-Do Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+    <div class="flex min-h-screen">
+
+        <!-- SIDEBAR -->
+        <aside class="w-64 bg-slate-900 text-white p-6 hidden md:block">
+
+            <h1 class="text-2xl font-bold mb-10">
+                TaskFlow.
+            </h1>
+
+            <p class="text-slate-400 text-xs uppercase mb-4">
+                Menu
+            </p>
+
+            <nav class="space-y-3">
+
+                <a href="#dashboard"
+                   class="block bg-blue-600 p-3 rounded-lg">
+                    🏠 Dashboard
+                </a>
+
+                <a href="#all-tasks"
+                   class="block p-3 rounded-lg hover:bg-slate-700">
+                    📋 All Tasks
+                </a>
+
+                <a href="#pending"
+                   class="block p-3 rounded-lg hover:bg-slate-700">
+                    ⏳ Pending Tasks
+                </a>
+
+                <a href="#completed"
+                   class="block p-3 rounded-lg hover:bg-slate-700">
+                    ✅ Completed
+                </a>
+
+                <a href="#priority"
+                   class="block p-3 rounded-lg hover:bg-slate-700">
+                    🔥 Priority Tasks
+                </a>
+
+            </nav>
+
+            <div class="mt-16 bg-slate-800 p-4 rounded-xl">
+                <p class="font-semibold">Stay Productive!</p>
+                <p class="text-sm text-slate-400 mt-2">
+                    Small steps lead to big achievements.
+                </p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main id="dashboard" class="flex-1 p-5 md:p-10">
+
+            <!-- HEADER -->
+            <header class="flex flex-wrap justify-between items-center gap-4 mb-8">
+
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-800">
+                        My Dashboard
+                    </h2>
+
+                    <p class="text-slate-500 mt-2">
+                        Welcome back! Let's get things done.
+                    </p>
+                </div>
+
+                <div class="bg-white px-5 py-3 rounded-xl shadow-sm">
+                    👤 My Workspace
+                </div>
+
+            </header>
+
+
+            <!-- STATISTICS CARDS -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <p class="text-slate-500">Total Tasks</p>
+                   <h3 id="totalTasks" class="text-3xl font-bold mt-3">90</h3>
+                    <p class="text-blue-600 text-sm mt-2">
+                        All your tasks
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <p class="text-slate-500">Pending Tasks</p>
+                    <h3 id="pendingCount" 
+                    class="text-3xl font-bold text-yellow-600 mt-3">768</h3>
+                    <p class="text-yellow-600 text-sm mt-2">
+                        Still to do
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <p class="text-slate-500">Completed Tasks</p>
+                   ><h3 id="completedCount" 
+                   class="text-3xl font-bold text-green-600 mt-3">0</h3>
+                    <p class="text-green-600 text-sm mt-2">
+                        Great work!
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <p class="text-slate-500">High Priority</p>
+                    <h3 id="priorityCount"
+                     class="text-3xl font-bold text-red-600 mt-3">0</h3>
+                    <p class="text-red-600 text-sm mt-2">
+                        Needs attention
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- PROGRESS SECTION -->
+            <section class="bg-white p-7 rounded-2xl shadow-sm mb-8">
+
+                <div class="flex justify-between items-center mb-4">
+
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800">
+                            Overall Progress
+                        </h3>
+
+                        <p class="text-slate-500 text-sm mt-1">
+                            Your daily productivity
+                        </p>
+                    </div>
+
+                    <span class="text-3xl font-bold text-blue-600">
+                        42%
+                    </span>
+
+                </div>
+
+                <div class="bg-slate-200 h-4 rounded-full overflow-hidden">
+
+                    <div class="bg-blue-600 h-full rounded-full"
+                         style="width: 42%">
+                    </div>
+
+                </div>
+
+                <p class="text-sm text-slate-500 mt-3">
+                    You have completed 5 out of 12 tasks.
+                </p>
+
+            </section>
+
+
+<!-- ADD NEW TASK SECTION -->
+<section class="bg-white p-6 rounded-2xl shadow-sm mb-8">
+
+    <h3 class="text-xl font-bold text-slate-800 mb-5">
+        + Add New Task
+    </h3>
+
+    <div class="flex flex-col md:flex-row gap-4">
+
+        <!-- Task Name -->
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter your task..."
+            class="flex-1 border border-slate-300 p-3 rounded-lg outline-blue-500"
+        >
+
+        <!-- Priority -->
+        <select
+            id="taskPriority"
+            class="border border-slate-300 p-3 rounded-lg">
+
+            <option value="Low">Low Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="High">High Priority</option>
+
+        </select>
+
+        <!-- Add Button -->
+        <button
+            onclick="addTask()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold">
+
+            + Add Task
+
+        </button>
+
+    </div>
+
+</section>
+
+            <!-- TASK WORKSPACE -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <div id="all-tasks"
+                     class="bg-white p-6 rounded-2xl shadow-sm">
+
+                    <h3 class="text-xl font-bold mb-3">
+                        📋 All Tasks
+                    </h3>
+
+                   <div id="taskItems" class="space-y-3">
+    <p class="text-slate-400">
+        No tasks added yet.
+    </p>
+</div>
+
+                </div>
+
+
+                <div id="priority"
+                     class="bg-white p-6 rounded-2xl shadow-sm">
+
+                    <h3 class="text-xl font-bold mb-3">
+                        🔥 Priority Tasks
+                    </h3>
+<div id="priorityItems" class="space-y-3">
+</div>
+                    <p class="text-slate-500">
+                        Your important tasks will appear here.
+                    </p>
+
+                </div>
+
+
+                <div id="pending"
+                     class="bg-white p-6 rounded-2xl shadow-sm">
+
+                    <h3 class="text-xl font-bold mb-3">
+                        ⏳ Pending Tasks
+                    </h3>
+<div id="pendingItems" class="space-y-3">
+</div>
+                    <p class="text-slate-500">
+                        Your unfinished tasks will appear here.
+                    </p>
+
+                </div>
+
+
+                <div id="completed"
+                     class="bg-white p-6 rounded-2xl shadow-sm">
+
+                    <h3 class="text-xl font-bold mb-3">
+                        ✅ Completed Tasks
+                    </h3>
+<div id="completedItems" class="space-y-3">
+</div>
+                    <p class="text-slate-500">
+                        Your finished tasks will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+// Store all tasks
+ <script>
+
+let tasks = [];
+
+// Function to add a task
+function addTask() {
+
+    // Get task name
+    const taskInput = document.getElementById("taskInput");
+
+    // Get selected priority
+    const taskPriority = document.getElementById("taskPriority");
+
+    const taskName = taskInput.value.trim();
+
+    // Check if input is empty
+    if (taskName === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    // Create a task object
+    const newTask = {
+        name: taskName,
+        priority: taskPriority.value
+    };
+
+    // Add task to array
+    tasks.push(newTask);
+
+    // Clear input box
+    taskInput.value = "";
+
+    // Display tasks
+    displayTasks();
+
+}
+
+// Function to display tasks
+function displayTasks() {
+
+    const taskItems = document.getElementById("taskItems");
+
+    // Clear previous display
+    taskItems.innerHTML = "";
+
+    // Display every task
+    tasks.forEach(function(task) {
+
+        const card = document.createElement("div");
+
+        card.className =
+            "border border-slate-200 rounded-lg p-4 flex justify-between items-center gap-3";
+
+        const name = document.createElement("span");
+        name.className = "font-medium text-slate-700";
+        name.textContent = task.name;
+
+        const priority = document.createElement("span");
+
+        priority.className =
+            "text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full";
+
+        priority.textContent = task.priority;
+
+        card.appendChild(name);
+        card.appendChild(priority);
+
+        taskItems.appendChild(card);
+
+    });
+
+    // Update total task count
+    document.getElementById("totalTasks").textContent =
+        tasks.length;
+
+}
+</script>
+</body>
+</html>
